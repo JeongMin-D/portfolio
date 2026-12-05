@@ -230,6 +230,19 @@ body{font-family:"Malgun Gothic","Segoe UI",Arial,sans-serif;font-size:16px;line
 .study-media figcaption{font-size:14px;line-height:1.6}
 .article .source-content .source-image{max-width:780px}
 .article .source-section{scroll-margin-top:80px}
+.mobile-toc{min-width:0;position:sticky;top:88px;align-self:start}
+.mobile-toc>summary{display:none}
+.mobile-toc .side-nav{position:static}
+.featured-heading{flex-wrap:wrap}
+.public-showcase .featured-heading h2{margin-right:auto}
+.public-showcase .featured-heading a{display:inline-flex;align-items:center;min-height:40px;padding:3px 10px;border:1px solid #abc3ce;border-radius:5px;background:white;text-decoration:none}
+@media(max-width:760px){
+ .mobile-toc{position:static;background:#f0f5f8;border:1px solid #c8d7df;border-radius:7px;margin-bottom:18px}
+ .mobile-toc>summary{display:list-item;cursor:pointer;padding:10px 14px;font-weight:650;color:#244958}
+ .mobile-toc .side-nav{padding:0 12px 10px;margin:0;max-height:45vh}
+ .mobile-toc .side-nav a{min-height:36px}
+ .public-showcase .featured-heading h2{flex-basis:100%}
+}
 .lightbox .photo-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
 .lightbox .photo-controls[hidden]{display:none}
 .lightbox .photo-controls button{margin:0;min-height:36px}

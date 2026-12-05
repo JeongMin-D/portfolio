@@ -8,9 +8,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   buttons.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.filter)));
   document.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>{
-    if(b.dataset.expand==='open')filter('all');
-    document.querySelectorAll('.inline-project').forEach(d=>d.open=b.dataset.expand==='open');
+    cards.filter(card=>!card.hidden).forEach(card=>{
+      const details=card.querySelector('.inline-project');
+      if(details)details.open=b.dataset.expand==='open';
+    });
   }));
+  const toc=document.querySelector('.side-nav');
+  if(toc){
+    const panel=document.createElement('details'), title=document.createElement('summary');
+    panel.className='mobile-toc';
+    title.textContent='페이지 목차 · '+toc.querySelectorAll('a').length+'개 항목';
+    toc.before(panel);
+    panel.append(title,toc);
+    const mobile=matchMedia('(max-width:760px)');
+    function setLayout(){panel.open=!mobile.matches}
+    setLayout();
+    mobile.addEventListener('change',setLayout);
+    toc.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a'))panel.open=false});
+  }
   document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
     if(!d.open)d.querySelectorAll('video').forEach(v=>v.pause());
   }));
