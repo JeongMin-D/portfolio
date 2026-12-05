@@ -218,6 +218,28 @@ body{font-family:"Malgun Gothic","Segoe UI",Arial,sans-serif;font-size:16px;line
 .featured-grid strong{font-size:17px;line-height:1.45}
 .featured-grid span{font-size:13px;color:#174e91}
 .project-key span:empty{display:none}
+.public-showcase{background:#eef3f5;border-color:#d7e1e4}
+.public-showcase .featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.public-showcase .featured-grid>a{display:flex;flex-direction:column;overflow:hidden;padding:0;background:#fff;gap:0;border-color:#c5d4d8}
+.public-showcase .featured-grid img{width:100%;height:145px;object-fit:cover;object-position:center;background:#fff;border-bottom:1px solid #d7e1e4}
+.public-showcase .featured-grid>a>div{display:grid;gap:5px;padding:14px 15px}
+.public-showcase .featured-grid strong{line-height:1.4;color:#163243}
+.public-showcase .featured-grid small{color:#375464}
+.study-media{margin-block:15px;align-items:start}
+.study-media .media{aspect-ratio:16/10}
+.study-media figcaption{font-size:14px;line-height:1.6}
+.article .source-content .source-image{max-width:780px}
+.article .source-section{scroll-margin-top:80px}
+.lightbox .photo-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.lightbox .photo-controls[hidden]{display:none}
+.lightbox .photo-controls button{margin:0;min-height:36px}
+.lightbox img{max-height:68vh}
+.lightbox p{text-align:center;max-width:80ch;margin-inline:auto}
+body:has(.public-showcase) .resume-intro .container{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:32px}
+body:has(.public-showcase) .resume-intro .container>:not(.resume-contact){grid-column:1}
+body:has(.public-showcase) .resume-contact{grid-column:2;grid-row:1 / 4;margin:0;border-left:2px solid #cbdce5;padding-left:24px}
+@media(max-width:760px){body:has(.public-showcase) .resume-intro .container{display:block}body:has(.public-showcase) .resume-contact{border:0;padding:0;margin-top:10px}}
+@media(max-width:760px){.public-showcase .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.public-showcase .featured-grid img{height:85px}.public-showcase .featured-grid>a>div{padding:9px}.public-showcase .featured-grid span,.public-showcase .featured-grid small{font-size:12px}.public-showcase .featured-grid strong{font-size:15px}.public-showcase .featured-heading h2{font-size:20px}}
 .source-content .flow{grid-template-columns:repeat(4,minmax(0,1fr));padding:0;list-style:none}
 .source-content .flow>li{margin:0}
 .source-content .implementation-list p{margin:4px 0 0}
