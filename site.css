@@ -218,6 +218,12 @@ body{font-family:"Malgun Gothic","Segoe UI",Arial,sans-serif;font-size:16px;line
 .featured-grid strong{font-size:17px;line-height:1.45}
 .featured-grid span{font-size:13px;color:#174e91}
 .project-key span:empty{display:none}
+.source-content .flow{grid-template-columns:repeat(4,minmax(0,1fr));padding:0;list-style:none}
+.source-content .flow>li{margin:0}
+.source-content .implementation-list p{margin:4px 0 0}
+.source-content .implementation-list li+li{margin-top:12px}
+#research .research-list .table-wrap{margin:8px 0}
 @media(max-width:650px){.featured-work{margin-top:18px;padding-block:16px}.featured-grid{grid-template-columns:1fr}.featured-grid>a{padding:9px 12px;gap:2px}}
+@media(max-width:680px){.source-content .flow{grid-template-columns:1fr}}
 @media(max-width:900px){.project-entry .project-top{grid-template-columns:110px minmax(0,1fr);gap:12px}.project-entry .card-body h3{font-size:20px}}
 @media(max-width:760px){.header-inner{height:auto}.nav{font-size:14px}.resume-intro h1{font-size:34px}.resume-subtitle{font-size:17px}.resume-contact{font-size:14px}.skill-matrix{grid-template-columns:1fr;gap:0}.career-row{grid-template-columns:1fr;gap:5px;padding:14px 0}.career-row h3{font-size:19px}.project-list{gap:14px}.project-entry{padding:14px}.project-entry .project-top{grid-template-columns:95px minmax(0,1fr)}.project-entry .card-meta,.project-entry .card-en{font-size:12px}.project-entry .card-desc{font-size:15px}.project-entry .card-body h3{font-size:19px}.gallery-grid figure{flex-basis:132px}.source-content,.article p{font-size:15px}#main:has(.project-list) #profile .source-content{font-size:16px}#main:has(.project-list) .section-heading h2{font-size:26px}.section-heading p{font-size:13px}.filter{font-size:13px}.article h2{font-size:24px}}
