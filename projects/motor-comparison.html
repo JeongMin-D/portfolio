@@ -1,1 +1,139 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="4족 보행 로봇 모터에 요구되는 관절 토크와 속도를 시뮬레이션에서 비교했습니다."><title>4족 보행 로봇 모터 비교 | 정민 Portfolio</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="정민 포트폴리오 홈"><span class="brand-mark">MJ</span><span>정민 <small>ENGINEERING PORTFOLIO</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#skills">기술</a><a href="../index.html#research">연구·학력</a><a class="header-contact" href="../index.html#contact">연락처</a></nav></div></header><main id="main"><section class="detail-head"><div class="container"><a class="crumb" href="../index.html#all-projects">← 전체 프로젝트</a><div class="detail-grid"><div><span class="eyebrow">로봇·시뮬레이션 / 13</span><h1>4족 보행 로봇 모터 비교</h1><p class="lead">4족 보행 로봇 모터에 요구되는 관절 토크와 속도를 시뮬레이션에서 비교했습니다.</p><div class="tags"><span class="tag">Isaac Sim</span><span class="tag">Effort</span><span class="tag">Velocity</span><span class="tag">CSV</span></div><div class="detail-meta"><div><small>소속 및 기간</small><strong>KALMAN · 2025.03 · 실험 기록</strong></div><div><small>역할 및 범위</small><strong>전임연구원 · 시뮬레이션 분석</strong></div></div></div><div class="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Actuator Load Study 개념도"><defs><pattern id="g-motor-comparison" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d6e5e8" stroke-width="1"/></pattern></defs><rect width="480" height="270" fill="#edf4f5"/><rect width="480" height="270" fill="url(#g-motor-comparison)"/><g fill="none" stroke="#17747d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="240" cy="216" rx="145" ry="15" fill="#d4e4e5" stroke="none"/><path d="M150 102l62-32 117 16 20 34-58 40-131-18z" fill="#d6e9e9"/><path d="M150 102l139 21 60-3M289 123l2 37"/><path d="M165 136l-29 36 20 35M211 145l-10 36 22 29M291 158l17 23-16 36M336 130l23 39 27 32" stroke-width="10"/><g fill="#f5fbfa" stroke-width="3"><circle cx="165" cy="136" r="9"/><circle cx="211" cy="145" r="9"/><circle cx="291" cy="158" r="9"/><circle cx="336" cy="130" r="9"/></g><path d="M95 80h32m-16-16v32M375 65h32m-16-16v32" stroke-dasharray="3 4"/><path d="M95 237h290" stroke="#9db9bc" stroke-width="1"/><path d="M55 165l14-20 12 16 14-30 12 10 14-23" stroke="#0c7d85"/><circle cx="410" cy="140" r="25" fill="#f8fcfc"/><circle cx="410" cy="140" r="12"/></g></svg><span class="diagram-label">개념 일러스트</span></div></div></div></section><div class="container detail-body"><aside class="side-nav" aria-label="페이지 목차"><p>이 페이지의 내용</p><a href="#detail-background">배경과 목표</a><a href="#detail-implementation">수행 내용</a><a href="#detail-workflow">개념 흐름</a><a href="#detail-validation">결과 및 검증</a><a href="#detail-process-0">동일한 관절 기록을 두 기준으로 읽기</a><a href="#detail-process-1">비교 결과의 적용 범위</a></aside><article class="article"><section class="source-section" id="detail-background"><h2>배경과 목표</h2><div class="source-content"><p>보행 중 관절별 부하와 회전 속도가 어떻게 달라지는지 비교해 구동기 요구조건을 검토했습니다.</p></div></section><section class="source-section" id="detail-implementation"><h2>수행 내용</h2><div class="source-content"><ul class="implementation-list"><li><strong>보행 데이터 추출</strong><p>Isaac Sim에서 보행을 실행해 관절별 상태와 토크·속도 데이터를 확인했습니다.</p></li><li><strong>관절별 비교</strong><p>양·음 극값과 최대 절댓값을 구분해 관절별 부하와 움직임의 차이를 분석했습니다.</p></li><li><strong>구동기 요구조건</strong><p>비교 결과를 바탕으로 모터 사양을 검토할 때 필요한 토크·속도 항목을 정리했습니다.</p></li></ul></div></section><section class="source-section" id="detail-workflow"><h2>개념 흐름</h2><div class="source-content"><ol class="flow"><li class="flow-node">3 Robot Models</li><li class="flow-node">Isaac Sim</li><li class="flow-node">Effort / Velocity</li><li class="flow-node">극값 비교</li></ol></div></section><section class="source-section" id="detail-validation"><h2>결과 및 검증</h2><div class="source-content"><p>시뮬레이션 비교 결과를 구동기 검토 자료로 활용했습니다. 실물 모터의 성능은 별도 시험 대상입니다.</p></div></section><section class="source-section" id="detail-process-0"><h2>동일한 관절 기록을 두 기준으로 읽기</h2><div class="source-content"><p>보행 시뮬레이션의 관절 토크와 속도를 각각 분석했습니다. 한쪽 방향의 최댓값만 보면 반대 방향의 큰 부하가 빠질 수 있어, 양·음 극값과 최대 절댓값을 구분했습니다.</p></div></section><section class="source-section" id="detail-process-1"><h2>비교 결과의 적용 범위</h2><div class="source-content"><p>모델별 보행 기록을 통해 어느 관절에서 부하나 회전 속도가 커지는지 살폈습니다. 이 결과는 모터 요구조건을 검토하는 자료이며, 실물 구동기 선정과 내구성 판단에는 별도 측정이 필요합니다.</p></div></section><div class="related"><a class="button secondary" href="sim-to-sim.html">← 이전 프로젝트</a><a class="button secondary" href="robot-perception.html">다음 프로젝트 →</a></div></article></div></main><footer class="footer"><div class="container"><span>© 2026 Min Jeong · Engineering Portfolio</span><span>Updated 2026.12.05 · <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn</a></span></div></footer><dialog class="lightbox" aria-label="이미지 확대 보기"><button type="button" aria-label="닫기">닫기 ×</button><img alt=""><p aria-live="polite"></p><div class="photo-controls"><button type="button" data-step="-1">← 이전</button><span></span><button type="button" data-step="1">다음 →</button></div></dialog></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="동일 목표 이동 속도 조건에서 4족 로봇 모델의 관절 토크와 회전 속도를 비교했습니다."><title>4족 보행 로봇 모터 비교 | 정민 Portfolio</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="정민 포트폴리오 홈"><span class="brand-mark">MJ</span><span>정민 <small>ENGINEERING PORTFOLIO</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#skills">기술</a><a href="../index.html#research">연구·학력</a><a class="header-contact" href="../index.html#contact">연락처</a></nav></div></header><main id="main"><section class="detail-head"><div class="container"><a class="crumb" href="../index.html#all-projects">← 전체 프로젝트</a><div class="detail-grid"><div><span class="eyebrow">로봇·시뮬레이션 / 13</span><h1>4족 보행 로봇 모터 비교</h1><p class="lead">동일 목표 이동 속도 조건에서 4족 로봇 모델의 관절 토크와 회전 속도를 비교했습니다.</p><div class="tags"><span class="tag">Isaac Sim</span><span class="tag">Effort</span><span class="tag">Velocity</span><span class="tag">CSV</span></div><div class="detail-meta"><div><small>소속 및 기간</small><strong>KALMAN · 2025.03 · 실험 기록</strong></div><div><small>역할 및 범위</small><strong>전임연구원 · 시뮬레이션 분석</strong></div></div></div><div class="cover"><img src="../assets/07_motor_comparison/spot-frame.jpg" alt="4족 보행 로봇 모터 비교 대표 자료" loading="lazy"></div></div></div></section><div class="container detail-body"><aside class="side-nav" aria-label="페이지 목차"><p>이 페이지의 내용</p><a href="#detail-intro">프로젝트 정보</a><a href="#detail-1">목적 및 실험 조건</a><a href="#detail-2">위치 및 관절 데이터 분석</a><a href="#detail-3">실험 원시 데이터</a></aside><article class="article"><section class="source-section" id="detail-intro"><h2>프로젝트 정보</h2><div class="source-content"><p><strong>㈜칼만 | 2025.03.28 실험 기록 | Isaac Sim · 관절 토크 및 속도 분석</strong></p></div></section><section class="source-section" id="detail-1"><h2>목적 및 실험 조건</h2><div class="source-content"><p>4족 로봇 모델별로 보행 시 관절에 발생하는 토크와 회전 속도를 비교하여 모터 검토에 활용할 수 있는 기초 데이터를 확보했습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>조건</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비교 모델</td>
+<td>Boston Dynamics Spot, ANYmal-C, Unitree A1</td>
+</tr>
+<tr>
+<td>목표 이동 속도</td>
+<td>1 m/s</td>
+</tr>
+<tr>
+<td>이동 조건</td>
+<td>200 step</td>
+</tr>
+<tr>
+<td>수집 항목</td>
+<td>로봇 위치, 관절별 Effort, Velocity</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Spot</th>
+<th>ANYmal-C</th>
+<th>A1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="source-image" data-image="../assets/07_motor_comparison/spot-frame.jpg" data-caption="Spot 시뮬레이션" aria-label="Spot 시뮬레이션 확대 보기"><img src="../assets/07_motor_comparison/spot-frame.jpg" alt="Spot 시뮬레이션" loading="lazy"></button></td>
+<td><button type="button" class="source-image" data-image="../assets/07_motor_comparison/anymal-frame.jpg" data-caption="ANYmal-C 시뮬레이션" aria-label="ANYmal-C 시뮬레이션 확대 보기"><img src="../assets/07_motor_comparison/anymal-frame.jpg" alt="ANYmal-C 시뮬레이션" loading="lazy"></button></td>
+<td><button type="button" class="source-image" data-image="../assets/07_motor_comparison/a1-frame.jpg" data-caption="A1 시뮬레이션" aria-label="A1 시뮬레이션 확대 보기"><img src="../assets/07_motor_comparison/a1-frame.jpg" alt="A1 시뮬레이션" loading="lazy"></button></td>
+</tr>
+<tr>
+<td><span class="source-video"><video controls preload="none" aria-label="실행 영상"><source src="../assets/07_motor_comparison/spot.webm" type="video/webm"></video><a href="../assets/07_motor_comparison/spot.webm">실행 영상</a></span></td>
+<td><span class="source-video"><video controls preload="none" aria-label="실행 영상"><source src="../assets/07_motor_comparison/anymal.webm" type="video/webm"></video><a href="../assets/07_motor_comparison/anymal.webm">실행 영상</a></span></td>
+<td><span class="source-video"><video controls preload="none" aria-label="실행 영상"><source src="../assets/07_motor_comparison/a1.webm" type="video/webm"></video><a href="../assets/07_motor_comparison/a1.webm">실행 영상</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p class="figure-caption">그림 1–3. Notion에 보존된 모델별 시험 영상 프레임.</p></div></section><section class="source-section" id="detail-2"><h2>위치 및 관절 데이터 분석</h2><div class="source-content"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">Spot</th>
+<th style="text-align: right;">ANYmal-C</th>
+<th style="text-align: right;">A1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x 위치 (m)</td>
+<td style="text-align: right;">3.6929</td>
+<td style="text-align: right;">3.4023</td>
+<td style="text-align: right;">3.6531</td>
+</tr>
+<tr>
+<td>y 위치 (m)</td>
+<td style="text-align: right;">0.1003</td>
+<td style="text-align: right;">0.1092</td>
+<td style="text-align: right;">-0.0585</td>
+</tr>
+<tr>
+<td>z 위치 (m)</td>
+<td style="text-align: right;">0.5352</td>
+<td style="text-align: right;">0.5250</td>
+<td style="text-align: right;">0.1435</td>
+</tr>
+<tr>
+<td>Effort Max (Nm)</td>
+<td style="text-align: right;">68.49</td>
+<td style="text-align: right;">60.95</td>
+<td style="text-align: right;">23.77</td>
+</tr>
+<tr>
+<td>Effort Min (Nm)</td>
+<td style="text-align: right;">-33.33</td>
+<td style="text-align: right;">-121.55</td>
+<td style="text-align: right;">-15.81</td>
+</tr>
+<tr>
+<td>최대 절댓값 Effort (Nm, 계산)</td>
+<td style="text-align: right;">68.49</td>
+<td style="text-align: right;">121.55</td>
+<td style="text-align: right;">23.77</td>
+</tr>
+<tr>
+<td>Velocity Max (rad/s)</td>
+<td style="text-align: right;">13.79</td>
+<td style="text-align: right;">15.66</td>
+<td style="text-align: right;">15.79</td>
+</tr>
+<tr>
+<td>Velocity Min (rad/s)</td>
+<td style="text-align: right;">-16.48</td>
+<td style="text-align: right;">-7.60</td>
+<td style="text-align: right;">-21.00</td>
+</tr>
+<tr>
+<td>최대 절댓값 Velocity (rad/s, 계산)</td>
+<td style="text-align: right;">16.48</td>
+<td style="text-align: right;">15.66</td>
+<td style="text-align: right;">21.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>위 값은 Notion의 전체 비교 표를 소수점 둘째 또는 넷째 자리까지 표시한 것입니다. 최대 절댓값은 해당 표의 양·음 극값으로부터 계산한 값입니다. ANYmal-C의 Velocity Max는 원본 표에서 15.661749이나 결론 문구에서는 16.7로 되어 있어 표의 값을 우선 표시했습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>최대 양의 Effort 비교</th>
+<th>최대 양의 Velocity 비교</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="source-image" data-image="../assets/07_motor_comparison/effort-comparison.png" data-caption="Effort 비교 그래프" aria-label="Effort 비교 그래프 확대 보기"><img src="../assets/07_motor_comparison/effort-comparison.png" alt="Effort 비교 그래프" loading="lazy"></button></td>
+<td><button type="button" class="source-image" data-image="../assets/07_motor_comparison/velocity-comparison.png" data-caption="Velocity 비교 그래프" aria-label="Velocity 비교 그래프 확대 보기"><img src="../assets/07_motor_comparison/velocity-comparison.png" alt="Velocity 비교 그래프" loading="lazy"></button></td>
+</tr>
+</tbody>
+</table></div>
+<p class="figure-caption">그림 4–5. Notion의 원본 비교 그래프. 양의 최댓값과 절댓값은 구분하여 해석해야 합니다.</p>
+<h3>관절별 분석</h3>
+<p><button type="button" class="source-image" data-image="../assets/07_motor_comparison/spot-joints.png" data-caption="Spot 관절별 속도 분석" aria-label="Spot 관절별 속도 분석 확대 보기"><img src="../assets/07_motor_comparison/spot-joints.png" alt="Spot 관절별 속도 분석" loading="lazy"></button></p>
+<p class="figure-caption">그림 6. Spot 관절별 Velocity 분포.</p>
+<p><button type="button" class="source-image" data-image="../assets/07_motor_comparison/anymal-joints.png" data-caption="ANYmal-C 관절별 속도 분석" aria-label="ANYmal-C 관절별 속도 분석 확대 보기"><img src="../assets/07_motor_comparison/anymal-joints.png" alt="ANYmal-C 관절별 속도 분석" loading="lazy"></button></p>
+<p class="figure-caption">그림 7. ANYmal-C 관절별 Velocity 분포.</p>
+<p><button type="button" class="source-image" data-image="../assets/07_motor_comparison/a1-joints.png" data-caption="A1 관절별 속도 분석" aria-label="A1 관절별 속도 분석 확대 보기"><img src="../assets/07_motor_comparison/a1-joints.png" alt="A1 관절별 속도 분석" loading="lazy"></button></p>
+<p class="figure-caption">그림 8. A1 관절별 Velocity 분포.</p>
+<p>모터 선정 시 양·음 방향의 피크 토크, 회전 속도 및 관절별 부하 차이를 모두 고려해야 한다는 점을 비교 자료로 정리했습니다. 단, 모델의 질량, 관절 구성, 실제 제어 정책 및 구동기 사양 차이가 있으므로 세 모델의 절대적 성능 순위나 실제 모터 선정 결과로 제시하지 않습니다.</p></div></section><section class="source-section" id="detail-3"><h2>실험 원시 데이터</h2><div class="source-content"><p><a class="text-link" href="../assets/07_motor_comparison/spot_data.csv">Spot CSV</a> · <a class="text-link" href="../assets/07_motor_comparison/anymal_data.csv">ANYmal-C CSV</a> · <a class="text-link" href="../assets/07_motor_comparison/a1_data.csv">A1 CSV</a></p>
+<p>출처: Notion '4족 보행 로봇 모터 비교를 위한 시뮬레이션'. <a href="../index.html#media-index">원본 자료 목록</a>. 원시 데이터는 내부 검토용입니다.</p></div></section><div class="related"><a class="button secondary" href="sim-to-sim.html">← 이전 프로젝트</a><a class="button secondary" href="robot-perception.html">다음 프로젝트 →</a></div></article></div></main><footer class="footer"><div class="container"><span>© 2026 Min Jeong · Engineering Portfolio</span><span>Updated 2026.12.05 · <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn</a></span></div></footer><dialog class="lightbox" aria-label="이미지 확대 보기"><button type="button" aria-label="닫기">닫기 ×</button><img alt=""><p aria-live="polite"></p><div class="photo-controls"><button type="button" data-step="-1">← 이전</button><span></span><button type="button" data-step="1">다음 →</button></div></dialog></body></html>

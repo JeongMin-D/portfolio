@@ -1,1 +1,146 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Isaac Lab에서 보행 로봇의 PPO 정책을 학습하고 실제 제어에 적용하는 방법을 연구했습니다."><title>보행 로봇 강화학습 및 Sim-to-Real | 정민 Portfolio</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="정민 포트폴리오 홈"><span class="brand-mark">MJ</span><span>정민 <small>ENGINEERING PORTFOLIO</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#skills">기술</a><a href="../index.html#research">연구·학력</a><a class="header-contact" href="../index.html#contact">연락처</a></nav></div></header><main id="main"><section class="detail-head"><div class="container"><a class="crumb" href="../index.html#all-projects">← 전체 프로젝트</a><div class="detail-grid"><div><span class="eyebrow">로봇·시뮬레이션 / 02</span><h1>보행 로봇 강화학습 및 Sim-to-Real</h1><p class="lead">Isaac Lab에서 보행 로봇의 PPO 정책을 학습하고 실제 제어에 적용하는 방법을 연구했습니다.</p><div class="tags"><span class="tag">Isaac Lab</span><span class="tag">PPO</span><span class="tag">ROS2</span><span class="tag">PD Control</span><span class="tag">CAN</span></div><div class="detail-meta"><div><small>소속 및 기간</small><strong>KALMAN · 2024.03 — 2026.01</strong></div><div><small>역할 및 범위</small><strong>전임연구원 · 로봇 연구개발</strong></div></div></div><div class="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Legged Robot RL 개념도"><defs><pattern id="g-legged-robot" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d6e5e8" stroke-width="1"/></pattern></defs><rect width="480" height="270" fill="#edf4f5"/><rect width="480" height="270" fill="url(#g-legged-robot)"/><g fill="none" stroke="#17747d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="240" cy="216" rx="145" ry="15" fill="#d4e4e5" stroke="none"/><path d="M150 102l62-32 117 16 20 34-58 40-131-18z" fill="#d6e9e9"/><path d="M150 102l139 21 60-3M289 123l2 37"/><path d="M165 136l-29 36 20 35M211 145l-10 36 22 29M291 158l17 23-16 36M336 130l23 39 27 32" stroke-width="10"/><g fill="#f5fbfa" stroke-width="3"><circle cx="165" cy="136" r="9"/><circle cx="211" cy="145" r="9"/><circle cx="291" cy="158" r="9"/><circle cx="336" cy="130" r="9"/></g><path d="M95 80h32m-16-16v32M375 65h32m-16-16v32" stroke-dasharray="3 4"/><path d="M95 237h290" stroke="#9db9bc" stroke-width="1"/></g></svg><span class="diagram-label">개념 일러스트</span></div></div></div></section><div class="container detail-body"><aside class="side-nav" aria-label="페이지 목차"><p>이 페이지의 내용</p><a href="#detail-background">배경과 목표</a><a href="#detail-implementation">수행 내용</a><a href="#detail-workflow">개념 흐름</a><a href="#detail-validation">결과 및 검증</a><a href="#detail-process-0">모델에서 정책까지</a><a href="#detail-process-1">실제 제어와 만나는 지점</a></aside><article class="article"><section class="source-section" id="detail-background"><h2>배경과 목표</h2><div class="source-content"><p>시뮬레이션에서 학습한 정책을 실제 로봇에 적용하려면 모델, 센서 입력, 구동기 제어 방식의 차이를 다뤄야 합니다.</p></div></section><section class="source-section" id="detail-implementation"><h2>수행 내용</h2><div class="source-content"><ul class="implementation-list"><li><strong>모델과 학습 환경</strong><p>URDF와 USD 기반 로봇 모델을 구성하고 Isaac Lab에서 평지·험지 학습 환경을 만들었습니다.</p></li><li><strong>정책 학습</strong><p>RSL-RL의 PPO로 속도 명령을 추종하는 보행 정책을 학습하고 관절 상태와 몸체 자세 등의 관측값을 검토했습니다.</p></li><li><strong>실기체 적용</strong><p>ROS2에서 센서와 엔코더 피드백을 처리하고 정책의 목표 관절 위치를 PD 제어와 CAN 모터 제어에 연계하는 흐름을 연구했습니다.</p></li></ul></div></section><section class="source-section" id="detail-workflow"><h2>개념 흐름</h2><div class="source-content"><ol class="flow"><li class="flow-node">로봇 모델링</li><li class="flow-node">Isaac Lab · PPO</li><li class="flow-node">센서 피드백 · 정책 추론</li><li class="flow-node">PD · CAN 제어</li></ol></div></section><section class="source-section" id="detail-validation"><h2>결과 및 검증</h2><div class="source-content"><p>2족·4족 로봇 학습 환경을 구성하고 정책의 실기체 적용을 시험했습니다. 검증 범위는 학습 환경과 제어 연동이며, 독립 보행 성능 평가는 후속 과제였습니다.</p></div></section><section class="source-section" id="detail-process-0"><h2>모델에서 정책까지</h2><div class="source-content"><p>로봇 모델의 관절과 링크를 시뮬레이터에 구성한 뒤, 속도 명령과 관절 상태를 입력으로 사용하는 학습 환경을 만들었습니다. 평지와 험지에서 정책을 실행하며 몸체 자세와 접촉에 관련된 보상 항목을 검토했습니다.</p></div></section><section class="source-section" id="detail-process-1"><h2>실제 제어와 만나는 지점</h2><div class="source-content"><p>학습 정책이 내놓는 목표 관절 위치와 센서가 읽은 현재 위치는 서로 다른 값입니다. 엔코더 피드백을 받아 PD 제어로 목표를 추종하는 과정과, 정책 입력에 사용하는 자세 정보가 실제 센서 환경에서도 얻어지는지를 검토했습니다.</p></div></section><div class="related"><a class="button secondary" href="cnc-hmi.html">← 이전 프로젝트</a><a class="button secondary" href="motor-tester.html">다음 프로젝트 →</a></div></article></div></main><footer class="footer"><div class="container"><span>© 2026 Min Jeong · Engineering Portfolio</span><span>Updated 2026.12.05 · <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn</a></span></div></footer><dialog class="lightbox" aria-label="이미지 확대 보기"><button type="button" aria-label="닫기">닫기 ×</button><img alt=""><p aria-live="polite"></p><div class="photo-controls"><button type="button" data-step="-1">← 이전</button><span></span><button type="button" data-step="1">다음 →</button></div></dialog></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="로봇 모델링, PPO 정책 학습, 관측값 구성부터 실제 모터 제어까지 연결하는 연구를 수행했습니다."><title>보행 로봇 강화학습 및 Sim-to-Real | 정민 Portfolio</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="정민 포트폴리오 홈"><span class="brand-mark">MJ</span><span>정민 <small>ENGINEERING PORTFOLIO</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#skills">기술</a><a href="../index.html#research">연구·학력</a><a class="header-contact" href="../index.html#contact">연락처</a></nav></div></header><main id="main"><section class="detail-head"><div class="container"><a class="crumb" href="../index.html#all-projects">← 전체 프로젝트</a><div class="detail-grid"><div><span class="eyebrow">로봇·시뮬레이션 / 02</span><h1>보행 로봇 강화학습 및 Sim-to-Real</h1><p class="lead">로봇 모델링, PPO 정책 학습, 관측값 구성부터 실제 모터 제어까지 연결하는 연구를 수행했습니다.</p><div class="tags"><span class="tag">Isaac Lab</span><span class="tag">PPO</span><span class="tag">ROS2</span><span class="tag">PD Control</span><span class="tag">CAN</span></div><div class="detail-meta"><div><small>소속 및 기간</small><strong>KALMAN · 2024.03 — 2026.01</strong></div><div><small>역할 및 범위</small><strong>전임연구원 · 로봇 연구개발</strong></div></div></div><div class="cover"><img src="../assets/02_legged_rl/goliath-test-frame.jpg" alt="보행 로봇 강화학습 및 Sim-to-Real 대표 자료" loading="lazy"></div></div></div></section><div class="container detail-body"><aside class="side-nav" aria-label="페이지 목차"><p>이 페이지의 내용</p><a href="#detail-intro">프로젝트 정보</a><a href="#detail-1">목표</a><a href="#detail-2">수행 내용</a><a href="#detail-3">시스템 개념도</a><a href="#detail-4">1. 로봇 모델 구성과 학습 환경 설계</a><a href="#detail-5">2. PPO 학습 및 정책 검증</a><a href="#detail-6">3. 실기체 정책 배포 및 제어</a><a href="#detail-7">실기체 적용 과정의 기술적 문제</a><a href="#detail-8">결과</a><a href="#detail-9">근거</a><a href="#detail-extra">추가 실행·연구 자료</a></aside><article class="article"><section class="source-section" id="detail-intro"><h2>프로젝트 정보</h2><div class="source-content"><p><strong>㈜칼만 | 2024.03–2026.01 | 전임연구원</strong></p></div></section><section class="source-section" id="detail-1"><h2>목표</h2><div class="source-content"><p>시뮬레이션에서 학습한 보행 정책이 실제 로봇의 목표 속도 명령을 추종하도록 학습 환경과 배포 파이프라인을 연구했습니다.</p></div></section><section class="source-section" id="detail-2"><h2>수행 내용</h2><div class="source-content"><ul>
+<li>URDF/USD 기반 로봇 모델 구성 및 Isaac Sim 물리 환경 정합.</li>
+<li>Isaac Lab 및 RSL-RL의 Actor-Critic PPO 기반 학습.</li>
+<li>선속도, 각속도, 중력 방향, 목표 속도, 관절 상태 등 관측값 설계.</li>
+<li>속도 추종, 발의 체공 시간, 몸체 높이 및 수직 방향 움직임을 고려한 보상 설계.</li>
+<li>ROS2와 PD 제어를 이용한 정책 출력의 실물 모터 토크 명령 변환.</li>
+<li>IMU 관측값의 좌표 변환, 필터링, 중력 성분 제거 및 속도 추정 검토.</li>
+<li>4족 로봇 평지 학습 및 센서 구성 변경, Gazebo Sim2Sim 검증.</li>
+</ul></div></section><section class="source-section" id="detail-3"><h2>시스템 개념도</h2><div class="source-content"><p><button type="button" class="source-image" data-image="../assets/02_legged_rl/policy-overview.png" data-caption="Notion에 기록된 전체 학습 및 정책 적용 구조" aria-label="Notion에 기록된 전체 학습 및 정책 적용 구조 확대 보기"><img src="../assets/02_legged_rl/policy-overview.png" alt="Notion에 기록된 전체 학습 및 정책 적용 구조" loading="lazy"></button></p>
+<p class="figure-caption">그림 1. 학습 환경 구성, 학습 정책 생성, 실제 제어 적용의 전체 시퀀스. 출처: Notion — Sim 2 Real (Goliath), 원본 설계도.</p>
+<div class="connection-diagram" aria-label="원본 시스템 구성도 연결 관계"><div class="connection"><span>URDF / USD 로봇 모델</span><b aria-hidden="true">→</b><span>Isaac Lab 학습 환경</span></div><div class="connection"><span>Isaac Lab 학습 환경</span><b aria-hidden="true">→</b><span>PPO 정책 학습</span></div><div class="connection"><span>PPO 정책 학습</span><b aria-hidden="true">→</b><span>정책 추론</span></div><div class="connection"><span>IMU 및 관절 피드백</span><b aria-hidden="true">→</b><span>관측값 구성</span></div><div class="connection"><span>관측값 구성</span><b aria-hidden="true">→</b><span>정책 추론</span></div><div class="connection"><span>목표 속도</span><b aria-hidden="true">→</b><span>관측값 구성</span></div><div class="connection"><span>정책 추론</span><b aria-hidden="true">→</b><span>목표 관절 위치</span></div><div class="connection"><span>목표 관절 위치</span><b aria-hidden="true">→</b><span>PD 토크 계산</span></div><div class="connection"><span>PD 토크 계산</span><b aria-hidden="true">→</b><span>CAN 모터 제어</span></div><div class="connection"><span>CAN 모터 제어</span><b aria-hidden="true">→</b><span>IMU 및 관절 피드백</span></div></div></div></section><section class="source-section" id="detail-4"><h2>1. 로봇 모델 구성과 학습 환경 설계</h2><div class="source-content"><p>실제 로봇과 유사한 관절 구성 및 물리적 제한을 갖는 시뮬레이션 모델이 필요했습니다. Blender의 Phobos 애드온을 활용하여 모델 부품을 조립하고 링크, 관절, 기하 형상을 설정해 URDF를 구성했습니다. 이후 Isaac Sim/Lab에서 사용할 USD와 로봇 설정을 구성하고 관절 초기 위치, 제한, 게인, 토크 및 속도 제한을 설정하는 작업을 진행했습니다.</p>
+<p><button type="button" class="source-image" data-image="../assets/02_legged_rl/urdf-model.png" data-caption="Blender 기반 로봇 모델 구성" aria-label="Blender 기반 로봇 모델 구성 확대 보기"><img src="../assets/02_legged_rl/urdf-model.png" alt="Blender 기반 로봇 모델 구성" loading="lazy"></button></p>
+<p class="figure-caption">그림 2. Goliath 로봇 모델 및 URDF 생성 작업 화면.</p>
+<p><button type="button" class="source-image" data-image="../assets/02_legged_rl/training-screen.png" data-caption="Isaac Sim 로봇 모델 화면" aria-label="Isaac Sim 로봇 모델 화면 확대 보기"><img src="../assets/02_legged_rl/training-screen.png" alt="Isaac Sim 로봇 모델 화면" loading="lazy"></button></p>
+<p class="figure-caption">그림 3. 강화학습 기술노트에 기록된 Isaac Sim의 로봇 모델.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>설정 파일(노트 기준)</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>velocity_env_cfg</td>
+<td>속도 추종에 필요한 관절 로봇의 기본 MDP 정의</td>
+</tr>
+<tr>
+<td>rough_env_cfg</td>
+<td>험지 지형 및 로봇별 관측·보상 등 MDP 조정</td>
+</tr>
+<tr>
+<td>flat_env_cfg</td>
+<td>평지 학습 환경에 맞게 험지 설정을 수정</td>
+</tr>
+<tr>
+<td>robot_cfg</td>
+<td>모델 불러오기, 관절 초기 상태·제한 및 구동기 설정</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="source-section" id="detail-5"><h2>2. PPO 학습 및 정책 검증</h2><div class="source-content"><p><button type="button" class="source-image" data-image="../assets/02_legged_rl/policy-training.png" data-caption="PPO 학습의 관측값 행동 보상 흐름" aria-label="PPO 학습의 관측값 행동 보상 흐름 확대 보기"><img src="../assets/02_legged_rl/policy-training.png" alt="PPO 학습의 관측값 행동 보상 흐름" loading="lazy"></button></p>
+<p class="figure-caption">그림 4. Notion 원본 Train 구조도. 상태 및 속도 명령을 정책에 입력하고 행동을 시뮬레이션에 적용하여 보상 신호로 학습하는 과정.</p>
+<p>로봇의 base_link 기준 속도, 중력 방향, 관절 위치·속도, 목표 속도 등을 관측값으로 구성했습니다. 정책이 출력하는 관절 위치를 시뮬레이션에 적용하고, 지형 난이도 변화(Curriculum), 마찰 및 물성 변화(Event)를 포함하는 학습 환경을 검토했습니다.</p>
+<h3>4족 로봇 정책 실행 기록</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>학습 조건</th>
+<th>Spot 평지</th>
+<th>ANYmal-C 험지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대표 화면</td>
+<td><button type="button" class="source-image" data-image="../assets/02_legged_rl/spot-flat-frame.jpg" data-caption="Spot 평지 정책 실행" aria-label="Spot 평지 정책 실행 확대 보기"><img src="../assets/02_legged_rl/spot-flat-frame.jpg" alt="Spot 평지 정책 실행" loading="lazy"></button></td>
+<td><button type="button" class="source-image" data-image="../assets/02_legged_rl/anymal-c-rough-frame.jpg" data-caption="ANYmal-C 험지 정책 실행" aria-label="ANYmal-C 험지 정책 실행 확대 보기"><img src="../assets/02_legged_rl/anymal-c-rough-frame.jpg" alt="ANYmal-C 험지 정책 실행" loading="lazy"></button></td>
+</tr>
+<tr>
+<td>영상</td>
+<td><span class="source-video"><video controls preload="none" aria-label="평지 실행 영상"><source src="../assets/02_legged_rl/spot-flat.mp4" type="video/mp4"></video><a href="../assets/02_legged_rl/spot-flat.mp4">평지 실행 영상</a></span></td>
+<td><span class="source-video"><video controls preload="none" aria-label="험지 실행 영상"><source src="../assets/02_legged_rl/anymal-c-rough.mp4" type="video/mp4"></video><a href="../assets/02_legged_rl/anymal-c-rough.mp4">험지 실행 영상</a></span></td>
+</tr>
+<tr>
+<td>Notion 학습 시간 기록</td>
+<td>약 11분</td>
+<td>약 66분</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notion에는 ANYmal-B/C/D, Unitree A1, Spot, Hamster_N 및 DreamWaq의 평지·험지 학습 기록도 있습니다. 위 시간은 개별 실행의 기록으로 동일한 학습 조건의 성능 비교나 실기체 보행 성공률을 의미하지 않습니다.</p>
+<h3>실제 센서 구성과 학습 설정의 차이</h3>
+<p>사내 4족 로봇에 발 접촉 센서가 없는 상황을 고려하여 Foot Contact Sensor를 사용하는 보상 함수(feet_air_time, feet_air_time_positive_biped, feet_slide)를 확인하고 해당 설정을 제외하는 방법과 몸체 접촉 센서만 유지하는 방법을 연구했습니다. 평지·험지 학습 실행 기록은 있으나 센서 제거 전후의 정량적인 성능 검증 방법은 당시 기술노트에서 검토 중이었습니다.</p></div></section><section class="source-section" id="detail-6"><h2>3. 실기체 정책 배포 및 제어</h2><div class="source-content"><p><button type="button" class="source-image" data-image="../assets/02_legged_rl/policy-deploy.png" data-caption="실기체 정책 추론과 센서 모터 연동 구조" aria-label="실기체 정책 추론과 센서 모터 연동 구조 확대 보기"><img src="../assets/02_legged_rl/policy-deploy.png" alt="실기체 정책 추론과 센서 모터 연동 구조" loading="lazy"></button></p>
+<p class="figure-caption">그림 5. Notion 원본 Real 구조도. 센서, 엔코더 및 사용자 입력으로 관측값을 생성하고 정책 출력으로 토크 지령을 구성.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>데이터</th>
+<th>처리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IMU 및 센서</td>
+<td>Quaternion, 선속도, 각속도 등 정책 입력에 필요한 상태 구성</td>
+</tr>
+<tr>
+<td>모터 엔코더</td>
+<td>관절 위치(rad), 속도(rad/s) 피드백</td>
+</tr>
+<tr>
+<td>사용자 명령</td>
+<td>목표 선속도 Vx, Vy 및 회전 속도 Wz</td>
+</tr>
+<tr>
+<td>이전 Action</td>
+<td>다음 추론에 사용할 관측값에 추가</td>
+</tr>
+<tr>
+<td>정책 출력</td>
+<td>목표 관절 위치 생성 후 PD 기반 토크 계산, CAN 명령 전달</td>
+</tr>
+</tbody>
+</table></div>
+<p><button type="button" class="source-image" data-image="../assets/02_legged_rl/deploy-pc.png" data-caption="PC 배포 구성도" aria-label="PC 배포 구성도 확대 보기"><img src="../assets/02_legged_rl/deploy-pc.png" alt="PC 배포 구성도" loading="lazy"></button></p>
+<p class="figure-caption">그림 6. PC 기반 배포 및 장치 연결 구조.</p>
+<p><button type="button" class="source-image" data-image="../assets/02_legged_rl/deploy-ros.png" data-caption="ROS 배포 구성도" aria-label="ROS 배포 구성도 확대 보기"><img src="../assets/02_legged_rl/deploy-ros.png" alt="ROS 배포 구성도" loading="lazy"></button></p>
+<p class="figure-caption">그림 7. ROS 기반 데이터 및 명령 연동 구조.</p>
+<p><button type="button" class="source-image" data-image="../assets/02_legged_rl/goliath-test-frame.jpg" data-caption="Goliath 실기체 시험 영상 대표 프레임" aria-label="Goliath 실기체 시험 영상 대표 프레임 확대 보기"><img src="../assets/02_legged_rl/goliath-test-frame.jpg" alt="Goliath 실기체 시험 영상 대표 프레임" loading="lazy"></button></p>
+<p class="figure-caption">그림 8. Notion Deploy Results에 기록된 실제 로봇 시험 장면. 로봇이 지지된 상태의 시험으로, 독립 보행 성공을 입증하는 자료는 아닙니다.</p>
+<p><span class="source-video"><video controls preload="none" aria-label="실기체 시험 영상 보기"><source src="../assets/02_legged_rl/goliath-test.mp4" type="video/mp4"></video><a href="../assets/02_legged_rl/goliath-test.mp4">실기체 시험 영상 보기</a></span></p></div></section><section class="source-section" id="detail-7"><h2>실기체 적용 과정의 기술적 문제</h2><div class="source-content"><p>2025.06.20 발표에서는 정책 출력 발산 및 제어주기 지연을 조사했습니다. 목표 제어주기는 2.5ms(400Hz)였으나 당시 400회 측정에서 다음 결과가 나타났습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">측정값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>목표 제어주기</td>
+<td style="text-align: right;">2.5ms</td>
+</tr>
+<tr>
+<td>최소</td>
+<td style="text-align: right;">1.5348ms</td>
+</tr>
+<tr>
+<td>평균</td>
+<td style="text-align: right;">4.2339ms</td>
+</tr>
+<tr>
+<td>최대</td>
+<td style="text-align: right;">10.6066ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>평균 및 최대 지연은 목표 주기 달성 여부를 검증해야 하는 근거이며, 400Hz 실시간 제어를 달성했다는 의미는 아닙니다. 정책 출력 발산, 상태 추정, 제어주기 차이를 별도의 검토 대상으로 구분했습니다.</p>
+<h3>시뮬레이션에서 확인한 추가 문제</h3>
+<p>2025.08 Docker/Gazebo 시험 기록에서는 목표 속도 명령을 급격히 변경해 로봇을 넘어뜨린 뒤 복구 가능성을 확인했으며, 해당 조건에서는 넘어짐 이후 복구하지 못하는 현상이 기록되었습니다. 이후 Gazebo Ground Truth, 노이즈를 추가한 Ground Truth, EBIMU 데이터를 사용한 비교 실험을 진행했습니다. IMU 상태와 시뮬레이션 로봇 상태의 불일치 가능성은 조사 사항으로 남아 있습니다.</p>
+<p><span class="source-video"><video controls preload="none" aria-label="Docker/Gazebo 실행 기록 영상"><source src="../assets/02_legged_rl/goliath-gazebo.webm" type="video/webm"></video><a href="../assets/02_legged_rl/goliath-gazebo.webm">Docker/Gazebo 실행 기록 영상</a></span> · <a href="../projects/sim-to-sim.html">Isaac Lab–Gazebo Sim2Sim 상세</a></p></div></section><section class="source-section" id="detail-8"><h2>결과</h2><div class="source-content"><p>2족·4족 학습 환경과 실기체 제어 적용 연구를 수행하고, 토크 명령 및 관측값 처리 흐름을 구성했습니다. Notion 내 배포 코드, 실험 영상, 토크 CSV는 추가 검증에 활용할 수 있습니다. 최종 보행 성공률, 지속시간, 최종 제어주기는 확인 후 추가할 수 있습니다.</p></div></section><section class="source-section" id="detail-9"><h2>근거</h2><div class="source-content"><ul>
+<li>최신 이력서 2쪽</li>
+<li>2025.06.20 Isaac Lab Reinforcement Learning &amp; Deploying 발표 2, 6–16번 슬라이드</li>
+<li>Notion: Sim 2 Real (Goliath), Goliath Test Code, Isaac Lab Quadruped Video, Isaac Lab RL(Sensor), Isaac Lab Sim2Sim</li>
+</ul>
+<p>회사 내부 로봇 상세 사양·소스·영상은 공개 승인 확인 후 사용.</p></div></section><section class="source-section" id="detail-extra"><h2>추가 실행·연구 자료</h2><div class="evidence-grid"><figure><button type="button" class="media" data-image="../assets/02_legged_rl/goliath-gazebo-frame.jpg" data-caption="Docker Gazebo 실행 기록 영상의 터미널 화면" aria-label="Docker Gazebo 실행 기록 영상의 터미널 화면 확대 보기"><img src="../assets/02_legged_rl/goliath-gazebo-frame.jpg" alt="Docker Gazebo 실행 기록 영상의 터미널 화면" loading="lazy"></button><figcaption>Docker Gazebo 실행 기록 영상의 터미널 화면</figcaption></figure></div></section><div class="related"><a class="button secondary" href="cnc-hmi.html">← 이전 프로젝트</a><a class="button secondary" href="motor-tester.html">다음 프로젝트 →</a></div></article></div></main><footer class="footer"><div class="container"><span>© 2026 Min Jeong · Engineering Portfolio</span><span>Updated 2026.12.05 · <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn</a></span></div></footer><dialog class="lightbox" aria-label="이미지 확대 보기"><button type="button" aria-label="닫기">닫기 ×</button><img alt=""><p aria-live="polite"></p><div class="photo-controls"><button type="button" data-step="-1">← 이전</button><span></span><button type="button" data-step="1">다음 →</button></div></dialog></body></html>

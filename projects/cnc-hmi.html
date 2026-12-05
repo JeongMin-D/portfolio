@@ -1,22 +1,54 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="공작기계 운용자가 장비 상태를 확인하고 가공 프로그램과 작업 조건을 관리하는 CNC 제어기 화면을 개발합니다."><title>CNC 제어기 HMI | 정민 Portfolio</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="정민 포트폴리오 홈"><span class="brand-mark">MJ</span><span>정민 <small>ENGINEERING PORTFOLIO</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#skills">기술</a><a href="../index.html#research">연구·학력</a><a class="header-contact" href="../index.html#contact">연락처</a></nav></div></header><main id="main"><section class="detail-head"><div class="container"><a class="crumb" href="../index.html#all-projects">← 전체 프로젝트</a><div class="detail-grid"><div><span class="eyebrow">산업용 제어 / 01</span><h1>CNC 제어기 HMI</h1><p class="lead">공작기계 운용자가 장비 상태를 확인하고 가공 프로그램과 작업 조건을 관리하는 CNC 제어기 화면을 개발합니다.</p><div class="tags"><span class="tag">C++</span><span class="tag">MFC</span><span class="tag">GDI+</span><span class="tag">Win32</span></div><div class="detail-meta"><div><small>소속 및 기간</small><strong>KCNC · 2026.02 — 현재</strong></div><div><small>역할 및 범위</small><strong>제어기개발팀 · 연구원</strong></div></div></div><div class="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Industrial CNC HMI 개념도"><defs><pattern id="g-cnc-hmi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d6e5e8" stroke-width="1"/></pattern></defs><rect width="480" height="270" fill="#edf4f5"/><rect width="480" height="270" fill="url(#g-cnc-hmi)"/><g fill="none" stroke="#17747d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="42" width="340" height="168" rx="10" fill="#143646"/><rect x="86" y="59" width="308" height="134" rx="4" fill="#e7f3f2"/><path d="M97 85H384M205 85V183M293 85V183"/><g fill="#143646" stroke="none" font-size="13" font-family="monospace"><text x="105" y="77">CNC / STATUS</text><text x="108" y="108">X  128.50</text><text x="108" y="130">Y   42.00</text><text x="108" y="152">Z  -18.25</text></g><path d="M219 154l12-24 13 11 13-33 12 30 12-16M308 113h71M308 137h57M308 161h66" stroke="#17747d"/><path d="M215 210v15h50v-15M185 225h110"/><circle cx="384" cy="201" r="3" fill="#81d2c0"/></g></svg><span class="diagram-label">개념 일러스트</span></div></div></div></section><div class="container detail-body"><aside class="side-nav" aria-label="페이지 목차"><p>이 페이지의 내용</p><a href="#detail-background">배경과 목표</a><a href="#detail-implementation">수행 내용</a><a href="#detail-workflow">개념 흐름</a><a href="#detail-validation">결과 및 검증</a><a href="#detail-process-0">운용 화면에서 확인하는 정보</a><a href="#detail-process-1">화면 갱신과 렌더링</a><a href="#detail-references">관련 자료</a></aside><article class="article"><section class="source-section" id="detail-background"><h2>배경과 목표</h2><div class="source-content"><p>실시간으로 갱신되는 축 좌표, 입출력, 센서, 알람을 한눈에 파악하고 장비를 안정적으로 조작할 수 있어야 합니다.</p></div></section><section class="source-section" id="detail-implementation"><h2>수행 내용</h2><div class="source-content"><ul class="implementation-list"><li><strong>운용 화면</strong><p>C++과 MFC로 장비 조작 화면과 사용자 정의 컨트롤을 개발하고 GDI+ 기반 화면 갱신 과정에서 더블 버퍼링을 적용했습니다.</p></li><li><strong>상태 표시 및 데이터 연동</strong><p>축 좌표·I/O·센서·알람의 실시간 상태 표시와 제어기 및 외부 장비의 데이터 연동 기능을 개발합니다.</p></li><li><strong>가공 및 운용 기능</strong><p>CNC 프로그램 편집·비교, 가공 조건과 파라미터 관리, 사용자 권한과 오조작 방지 기능을 개발합니다.</p></li></ul></div></section><section class="source-section" id="detail-workflow"><h2>개념 흐름</h2><div class="source-content"><ol class="flow"><li class="flow-node">Controller / I/O</li><li class="flow-node">상태 수집·갱신</li><li class="flow-node">HMI / 편집·설정</li><li class="flow-node">운용자</li></ol></div></section><section class="source-section" id="detail-validation"><h2>결과 및 검증</h2><div class="source-content"><p>더블 버퍼링으로 화면 갱신 시 깜빡임을 개선했습니다. 개발 기능은 실제 장비에서 검증하고 안정화합니다.</p></div></section><section class="source-section" id="detail-process-0"><h2>운용 화면에서 확인하는 정보</h2><div class="source-content"><div class="table-wrap"><table>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="운용 화면부터 프로그램 편집, 외부 장비 연동, 오조작 방지까지 CNC 제어기의 사용자 인터페이스를 개발합니다."><title>CNC 제어기 HMI | 정민 Portfolio</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script></head><body><a class="skip" href="#main">본문 바로가기</a><header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="정민 포트폴리오 홈"><span class="brand-mark">MJ</span><span>정민 <small>ENGINEERING PORTFOLIO</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#skills">기술</a><a href="../index.html#research">연구·학력</a><a class="header-contact" href="../index.html#contact">연락처</a></nav></div></header><main id="main"><section class="detail-head"><div class="container"><a class="crumb" href="../index.html#all-projects">← 전체 프로젝트</a><div class="detail-grid"><div><span class="eyebrow">산업용 제어 / 01</span><h1>CNC 제어기 HMI</h1><p class="lead">운용 화면부터 프로그램 편집, 외부 장비 연동, 오조작 방지까지 CNC 제어기의 사용자 인터페이스를 개발합니다.</p><div class="tags"><span class="tag">C++</span><span class="tag">MFC</span><span class="tag">GDI+</span><span class="tag">Win32</span></div><div class="detail-meta"><div><small>소속 및 기간</small><strong>KCNC · 2026.02 — 현재</strong></div><div><small>역할 및 범위</small><strong>제어기개발팀 · 연구원</strong></div></div></div><div class="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Industrial CNC HMI 개념도"><defs><pattern id="g-cnc-hmi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d6e5e8" stroke-width="1"/></pattern></defs><rect width="480" height="270" fill="#edf4f5"/><rect width="480" height="270" fill="url(#g-cnc-hmi)"/><g fill="none" stroke="#17747d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="42" width="340" height="168" rx="10" fill="#143646"/><rect x="86" y="59" width="308" height="134" rx="4" fill="#e7f3f2"/><path d="M97 85H384M205 85V183M293 85V183"/><g fill="#143646" stroke="none" font-size="13" font-family="monospace"><text x="105" y="77">CNC / STATUS</text><text x="108" y="108">X  128.50</text><text x="108" y="130">Y   42.00</text><text x="108" y="152">Z  -18.25</text></g><path d="M219 154l12-24 13 11 13-33 12 30 12-16M308 113h71M308 137h57M308 161h66" stroke="#17747d"/><path d="M215 210v15h50v-15M185 225h110"/><circle cx="384" cy="201" r="3" fill="#81d2c0"/></g></svg><span class="diagram-label">개념 일러스트</span></div></div></div></section><div class="container detail-body"><aside class="side-nav" aria-label="페이지 목차"><p>이 페이지의 내용</p><a href="#detail-intro">프로젝트 정보</a><a href="#detail-1">프로젝트 배경</a><a href="#detail-2">수행 내용</a><a href="#detail-3">기능 흐름 (개념도)</a><a href="#detail-4">성과 및 역량</a><a href="#detail-5">근거</a></aside><article class="article"><section class="source-section" id="detail-intro"><h2>프로젝트 정보</h2><div class="source-content"><p><strong>케이씨엔씨(KCNC Corporation) | 2026.02–현재 | 제어기개발팀 연구원</strong></p></div></section><section class="source-section" id="detail-1"><h2>프로젝트 배경</h2><div class="source-content"><p>산업용 공작기계의 제어기 상태를 운용자가 확인하고 장비를 조작할 수 있도록 HMI 화면과 데이터 연동 기능을 개발합니다. 실시간 갱신되는 좌표·입출력·알람 정보의 시인성, 조작 편의성, 안정적인 데이터 처리가 중요합니다.</p></div></section><section class="source-section" id="detail-2"><h2>수행 내용</h2><div class="source-content"><div class="table-wrap"><table>
 <thead>
 <tr>
-<th>작업</th>
-<th>화면에서 확인·조작하는 항목</th>
+<th>영역</th>
+<th>구현 내용</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>장비 상태 확인</td>
-<td>축 좌표, I/O, 센서와 알람을 운용 화면에서 확인합니다.</td>
+<td>HMI UI/UX</td>
+<td>C++/MFC 기반 장비 조작 다이얼로그 및 커스텀 컨트롤</td>
 </tr>
 <tr>
-<td>가공 준비</td>
-<td>프로그램 편집·비교 화면과 파라미터 설정을 사용합니다.</td>
+<td>렌더링</td>
+<td>GDI+와 Win32 API를 활용한 화면 표현 및 더블 버퍼링 기반 깜빡임 개선</td>
 </tr>
 <tr>
-<td>운용 점검</td>
-<td>권한에 따른 조작과 오조작 방지 동작을 실제 장비에서 검증합니다.</td>
+<td>실시간 모니터링</td>
+<td>축 좌표, I/O, 센서 데이터, 알람 등 상태 표시</td>
+</tr>
+<tr>
+<td>데이터 인터페이스</td>
+<td>CNC Controller와 외부 장비 간 데이터 통신 및 상태 연동</td>
+</tr>
+<tr>
+<td>프로그램 편집</td>
+<td>CNC 프로그램 편집·비교 기능 개발</td>
+</tr>
+<tr>
+<td>가공 정보 및 파라미터</td>
+<td>가공 조건, 파라미터 설정 및 File I/O, 로그 조회</td>
+</tr>
+<tr>
+<td>운용 안정성</td>
+<td>사용자 권한 및 오조작 방지 기능 개발</td>
+</tr>
+<tr>
+<td>동시 처리</td>
+<td>Multithreading 기반 실시간 상태 갱신 모듈</td>
+</tr>
+<tr>
+<td>기능 검증</td>
+<td>HMI 기능 검증 및 실제 장비 기반 테스트를 통한 기능 안정화</td>
 </tr>
 </tbody>
-</table></div></div></section><section class="source-section" id="detail-process-1"><h2>화면 갱신과 렌더링</h2><div class="source-content"><p>상태 값이 바뀔 때마다 화면을 다시 그리므로 좌표와 알람을 읽는 동안 깜빡임이 생길 수 있습니다. MFC 커스텀 컨트롤의 그리기 과정에 더블 버퍼링을 적용하고, 데이터 갱신과 화면 표시를 연동했습니다.</p></div></section><section class="source-section" id="detail-references"><h2>관련 자료</h2><div class="source-content"><ul><li><a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn 프로필 ↗</a></li></ul></div></section><div class="related"><a class="button secondary" href="../index.html#all-projects">← 목록</a><a class="button secondary" href="legged-robot.html">다음 프로젝트 →</a></div></article></div></main><footer class="footer"><div class="container"><span>© 2026 Min Jeong · Engineering Portfolio</span><span>Updated 2026.12.05 · <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn</a></span></div></footer><dialog class="lightbox" aria-label="이미지 확대 보기"><button type="button" aria-label="닫기">닫기 ×</button><img alt=""><p aria-live="polite"></p><div class="photo-controls"><button type="button" data-step="-1">← 이전</button><span></span><button type="button" data-step="1">다음 →</button></div></dialog></body></html>
+</table></div></div></section><section class="source-section" id="detail-3"><h2>기능 흐름 (개념도)</h2><div class="source-content"><div class="connection-diagram" aria-label="원본 시스템 구성도 연결 관계"><div class="connection"><span>산업용 제어기 상태 데이터</span><b aria-hidden="true">→</b><span>상태 연동 및 갱신</span></div><div class="connection"><span>상태 연동 및 갱신</span><b aria-hidden="true">→</b><span>HMI 커스텀 UI</span></div><div class="connection"><span>HMI 커스텀 UI</span><b aria-hidden="true">→</b><span>운용자 상태 확인</span></div><div class="connection"><span>운용자 설정 입력</span><b aria-hidden="true">→</b><span>파라미터 관리 및 File I/O</span></div><div class="connection"><span>파라미터 관리 및 File I/O</span><b aria-hidden="true">→</b><span>설정 데이터</span></div><div class="connection"><span>외부 장비</span><b aria-hidden="true">↔</b><span>상태 연동 및 갱신</span></div><div class="connection"><span>CNC 프로그램 편집 및 비교</span><b aria-hidden="true">→</b><span>HMI 커스텀 UI</span></div><div class="connection"><span>사용자 권한 및 오조작 방지</span><b aria-hidden="true">→</b><span>운용자 설정 입력</span></div></div></div></section><section class="source-section" id="detail-4"><h2>성과 및 역량</h2><div class="source-content"><ul>
+<li>장비 운용 환경에 맞춘 조작 화면과 상태 표시용 UI 구현.</li>
+<li>더블 버퍼링을 적용해 화면 갱신 시 깜빡임 개선.</li>
+<li>실시간 상태 갱신과 파라미터 설정/로그 조회 기능 개발.</li>
+<li>제어기와 외부 장비 간 데이터 통신 및 상태 연동 기능 개발.</li>
+<li>프로그램 편집·비교 및 가공 조건 관리 기능 개발.</li>
+<li>사용자 권한과 오조작 방지 기능 개발, 실제 장비 기반 기능 검증 및 안정화.</li>
+</ul>
+<p>정량적인 렌더링 성능, 담당 기능별 출시 여부 및 고객 적용 범위는 이력서와 LinkedIn에서 확인되지 않아 수치로 제시하지 않습니다. 개념도는 확인된 기능 관계를 설명하며 실제 사내 클래스 구조나 통신 프로토콜을 재현하지 않습니다.</p></div></section><section class="source-section" id="detail-5"><h2>근거</h2><div class="source-content"><p>최신 이력서 1쪽 및 <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn 프로필</a>의 KCNC 경력(2026.12.05 열람). 사내 화면 및 소스코드는 공개용 자료에서 제외.</p></div></section><div class="related"><a class="button secondary" href="../index.html#all-projects">← 목록</a><a class="button secondary" href="legged-robot.html">다음 프로젝트 →</a></div></article></div></main><footer class="footer"><div class="container"><span>© 2026 Min Jeong · Engineering Portfolio</span><span>Updated 2026.12.05 · <a href="https://www.linkedin.com/in/j25ngmin/">LinkedIn</a></span></div></footer><dialog class="lightbox" aria-label="이미지 확대 보기"><button type="button" aria-label="닫기">닫기 ×</button><img alt=""><p aria-live="polite"></p><div class="photo-controls"><button type="button" data-step="-1">← 이전</button><span></span><button type="button" data-step="1">다음 →</button></div></dialog></body></html>
