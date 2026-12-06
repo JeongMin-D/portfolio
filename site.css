@@ -413,10 +413,10 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .editorial .section-heading p{color:var(--muted)}
 .editorial .source-content,.editorial .article p,.editorial .project-steps{color:var(--ink)}
 .editorial .source-content strong{color:var(--ink)}
-.editorial :is(.career-list,.research-document){margin:24px 0 0 8px}
-.editorial .timeline-entry{position:relative;border:0;border-left:1px solid var(--edge);padding:0 0 34px 25px}
+.editorial .career-list{margin:24px 0 0 8px}
+.editorial :is(.timeline-entry,.research-timeline>li){position:relative;border:0;border-left:1px solid var(--edge);padding:0 0 34px 25px}
 .editorial .timeline-entry:last-child{padding-bottom:4px}
-.editorial .timeline-entry::before{
+.editorial :is(.timeline-entry,.research-timeline>li)::before{
  content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;
  border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--paper);
 }
@@ -449,8 +449,13 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .editorial .project-link:is(:hover,:focus-visible){background:var(--soft)}
 .editorial .project-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:4px}
 .editorial .research-document{max-width:68ch}
-.editorial .research-document h3{font-size:21px;margin:0 0 8px}
-.editorial .research-document ul{margin:0;padding-inline-start:21px}
+.editorial .research-group+.research-group{margin-top:28px}
+.editorial .research-group h3{font-size:21px;margin:0 0 12px}
+.editorial .research-timeline{list-style:none;margin:0 0 0 8px;padding:0}
+.editorial .research-timeline>li{margin:0;padding-bottom:12px}
+.editorial .research-timeline>li::before{top:9px}
+.editorial .research-timeline>li:last-child{border-left-color:transparent;padding-bottom:0}
+.editorial .research-timeline>li:last-child:not(:only-child)::after{content:"";position:absolute;left:-1px;top:0;height:6px;border-left:1px solid var(--edge)}
 .editorial .project-toolbar,.editorial .result-tile,.editorial .project-key,.editorial .tag,.editorial .project-outcome{
  background:var(--soft);border-color:var(--line);color:var(--ink);
 }
