@@ -413,13 +413,14 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .editorial .section-heading p{color:var(--muted)}
 .editorial .source-content,.editorial .article p,.editorial .project-steps{color:var(--ink)}
 .editorial .source-content strong{color:var(--ink)}
-.editorial .career-list{margin:24px 0 0 8px}
-.editorial .career-row{position:relative;display:flex;flex-direction:column;gap:0;border:0;border-left:1px solid var(--edge);padding:0 0 34px 25px}
-.editorial .career-row:last-child{padding-bottom:4px}
-.editorial .career-row::before{
+.editorial :is(.career-list,.research-document){margin:24px 0 0 8px}
+.editorial .timeline-entry{position:relative;border:0;border-left:1px solid var(--edge);padding:0 0 34px 25px}
+.editorial .timeline-entry:last-child{padding-bottom:4px}
+.editorial .timeline-entry::before{
  content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;
  border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--paper);
 }
+.editorial .career-row{display:flex;flex-direction:column;gap:0}
 .editorial .career-row>div{display:contents}
 .editorial .career-row time{order:2;color:var(--muted);font-size:13px;font-weight:500;padding:0}
 .editorial .career-row h3{order:0;font-size:21px}
@@ -448,8 +449,7 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .editorial .project-link:is(:hover,:focus-visible){background:var(--soft)}
 .editorial .project-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:4px}
 .editorial .research-document{max-width:68ch}
-.editorial .research-document h3{font-size:19px;margin:23px 0 7px}
-.editorial .research-document h3:first-child{margin-top:0}
+.editorial .research-document h3{font-size:21px;margin:0 0 8px}
 .editorial .research-document ul{margin:0;padding-inline-start:21px}
 .editorial .project-toolbar,.editorial .result-tile,.editorial .project-key,.editorial .tag,.editorial .project-outcome{
  background:var(--soft);border-color:var(--line);color:var(--ink);
