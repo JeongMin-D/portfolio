@@ -448,10 +448,8 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .project-link-arrow{color:var(--blue2);font-size:19px;position:absolute;top:18px;right:8px}
 .editorial .project-link:is(:hover,:focus-visible){background:var(--soft)}
 .editorial .project-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:4px}
-.editorial .research-document{max-width:68ch}
-.editorial .research-group+.research-group{margin-top:28px}
-.editorial .research-group h3{font-size:21px;margin:0 0 12px}
-.editorial .research-timeline{list-style:none;margin:0 0 0 8px;padding:0}
+.editorial .academic-section .source-content{max-width:72ch}
+.editorial .research-timeline{list-style:none;margin:24px 0 0 8px;padding:0}
 .editorial .research-timeline>li{margin:0;padding-bottom:12px}
 .editorial .research-timeline>li::before{top:9px}
 .editorial .research-timeline>li:last-child{border-left-color:transparent;padding-bottom:0}
