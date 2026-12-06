@@ -1,4 +1,22 @@
 document.addEventListener('DOMContentLoaded',()=>{
+  const themeButton=document.querySelector('[data-theme-toggle]');
+  if(themeButton){
+    const preference=matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme=dark=>{
+      document.documentElement.dataset.theme=dark?'dark':'light';
+      themeButton.setAttribute('aria-pressed',String(dark));
+    };
+    let savedTheme;
+    try{savedTheme=localStorage.getItem('portfolio-theme')}catch{}
+    applyTheme(savedTheme?savedTheme==='dark':preference.matches);
+    themeButton.addEventListener('click',()=>{
+      const dark=document.documentElement.dataset.theme!=='dark';
+      savedTheme=dark?'dark':'light';
+      applyTheme(dark);
+      try{localStorage.setItem('portfolio-theme',savedTheme)}catch{}
+    });
+    preference.addEventListener('change',e=>{if(!savedTheme)applyTheme(e.matches)});
+  }
   const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-category]')],status=document.querySelector('.filter-status');
   function filter(key){
     let count=0;
