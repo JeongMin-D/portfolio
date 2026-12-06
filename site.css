@@ -426,25 +426,31 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .editorial .career-row .career-role{order:1;color:var(--muted);margin:4px 0 2px}
 .editorial .career-row .career-summary{order:3;margin-top:9px}
 .editorial .career-row .career-projects{order:4;display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:8px;font-size:14px}
-.editorial .public-showcase{background:none;border:0;padding-block:24px}
-.editorial .featured-heading{border-bottom:1px solid var(--line);padding-bottom:12px;gap:7px 14px}
-.editorial .featured-heading a,.editorial .featured-heading a:first-of-type{
+.editorial .featured-work{margin:0;background:none;border:0;padding-block:24px}
+.editorial .featured-heading{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:0;gap:7px 14px}
+.editorial .featured-heading a{
  min-height:36px;padding:0;border:0;border-radius:0;background:none;color:var(--blue2);
  text-decoration:underline;text-underline-offset:4px;
 }
-.editorial .public-showcase .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.editorial .public-showcase .featured-grid a{background:var(--panel);border-color:var(--line);border-radius:7px}
-.editorial .public-showcase .featured-grid a:hover{border-color:var(--blue);box-shadow:none}
-.editorial .public-showcase .featured-grid img{height:auto;aspect-ratio:2.25;background:#e5ece8}
-.editorial .public-showcase .featured-grid a>div{padding:12px 14px}
-.editorial .public-showcase .featured-grid strong{color:var(--ink);font-size:16px}
-.editorial .public-showcase .featured-grid span,.editorial .public-showcase .featured-grid small{color:var(--muted)}
 .editorial .project-list{grid-template-columns:minmax(0,1fr);gap:0}
-.editorial .project-entry{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 0}
-.editorial .project-entry .card-meta,.editorial .project-entry .card-en{color:var(--muted)}
-.editorial .project-entry .card-desc{color:var(--ink)}
-.editorial .project-entry .project-top{grid-template-columns:132px minmax(0,1fr)}
-.editorial .project-entry .project-cover-link,.editorial .gallery-grid figure{border-color:var(--line)}
+.editorial .project-link{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ gap:6px 14px;padding:19px 34px 19px 8px;position:relative;
+ border-bottom:1px solid var(--line);color:var(--ink);
+}
+.editorial .project-link[hidden]{display:none}
+.editorial .project-link h3{font-size:20px;line-height:1.4}
+.editorial .project-link p,.editorial .project-link .tags{grid-column:1/-1}
+.editorial .project-link p{max-width:64ch}
+.editorial .project-link .tags{margin:3px 0 0}
+.project-link-period{color:var(--muted);font-size:14px;align-self:center}
+.project-link-arrow{color:var(--blue2);font-size:19px;position:absolute;top:18px;right:8px}
+.editorial .project-link:is(:hover,:focus-visible){background:var(--soft)}
+.editorial .project-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:4px}
+.editorial .research-document{max-width:68ch}
+.editorial .research-document h3{font-size:19px;margin:23px 0 7px}
+.editorial .research-document h3:first-child{margin-top:0}
+.editorial .research-document ul{margin:0;padding-inline-start:21px}
 .editorial .project-toolbar,.editorial .result-tile,.editorial .project-key,.editorial .tag,.editorial .project-outcome{
  background:var(--soft);border-color:var(--line);color:var(--ink);
 }
@@ -500,10 +506,9 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
  .editorial .nav{gap:9px;font-size:12px}
  .editorial .brand{font-size:15px;white-space:nowrap}
  .editorial-intro{padding-top:40px}
- .editorial .public-showcase .featured-grid{gap:8px}
- .editorial .public-showcase .featured-grid a>div{padding:8px 9px}
- .editorial .public-showcase .featured-grid strong{font-size:14px}
- .editorial .project-entry .project-top{grid-template-columns:92px minmax(0,1fr)}
+ .editorial .project-link{grid-template-columns:minmax(0,1fr);padding-block:15px}
+ .editorial .project-link h3{font-size:18px}
+ .project-link-arrow{top:14px}
  .editorial .detail-head{padding-block:17px}
 }
 @media print{
