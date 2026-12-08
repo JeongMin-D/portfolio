@@ -19,12 +19,18 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const sectionMenu=document.querySelector('.section-menu');
   if(sectionMenu){
-    const compact=matchMedia('(max-width:760px)');
+    const compact=matchMedia('(max-width:1319px)');
     const setMenu=()=>{sectionMenu.open=!compact.matches};
     setMenu();
     compact.addEventListener('change',setMenu);
     sectionMenu.addEventListener('click',e=>{
       if(compact.matches&&e.target.closest('a'))sectionMenu.open=false;
+    });
+    sectionMenu.addEventListener('keydown',e=>{
+      if(compact.matches&&sectionMenu.open&&e.key==='Escape'){
+        sectionMenu.open=false;
+        sectionMenu.querySelector('summary').focus();
+      }
     });
   }
   const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-category]')],status=document.querySelector('.filter-status');
