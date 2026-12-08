@@ -17,6 +17,16 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
     preference.addEventListener('change',e=>{if(!savedTheme)applyTheme(e.matches)});
   }
+  const sectionMenu=document.querySelector('.section-menu');
+  if(sectionMenu){
+    const compact=matchMedia('(max-width:760px)');
+    const setMenu=()=>{sectionMenu.open=!compact.matches};
+    setMenu();
+    compact.addEventListener('change',setMenu);
+    sectionMenu.addEventListener('click',e=>{
+      if(compact.matches&&e.target.closest('a'))sectionMenu.open=false;
+    });
+  }
   const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-category]')],status=document.querySelector('.filter-status');
   function filter(key){
     let count=0;
