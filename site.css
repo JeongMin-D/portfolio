@@ -389,10 +389,14 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 .editorial .site-header{background:var(--paper);border-bottom:1px solid var(--line)}
 .editorial .header-inner{height:auto;min-height:62px;display:flex;justify-content:space-between;gap:12px}
 .editorial .brand{font-size:17px;font-weight:750;color:var(--ink);white-space:nowrap}
-.section-navigation{position:fixed;z-index:7;top:108px;right:14px;width:132px;font-size:14px}
+.section-navigation{position:fixed;z-index:7;top:108px;right:max(14px,calc(50% - 570px));width:132px;font-size:14px}
+@media(min-width:1320px){
+ .editorial:has(.detail-body) .section-navigation{right:max(14px,calc(50% - 670px))}
+}
 .section-menu>summary{display:none}
 .section-links{display:grid;max-height:calc(100dvh - 125px);overflow:auto;border-left:1px solid var(--line);padding-inline:12px 2px}
-.section-links a{padding:6px 0;color:var(--ink);line-height:1.45}
+.section-links a{padding:6px;color:var(--ink);line-height:1.45}
+.section-links a[aria-current="location"]{color:var(--blue2);font-weight:750;background:var(--soft);box-shadow:inset 3px 0 var(--blue)}
 .section-links a:is(:hover,:focus-visible){color:var(--blue2);text-decoration:underline;text-underline-offset:4px}
 .section-links a:focus-visible{outline-offset:-1px}
 .editorial main>section[id]{scroll-margin-top:20px}

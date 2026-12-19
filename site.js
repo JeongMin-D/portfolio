@@ -32,6 +32,58 @@ document.addEventListener('DOMContentLoaded',()=>{
         sectionMenu.querySelector('summary').focus();
       }
     });
+    const links=[...sectionMenu.querySelectorAll('a')];
+    const sections=links.filter(link=>link.getAttribute('href').startsWith('#'))
+      .map(link=>({link,section:document.getElementById(link.hash.slice(1))}))
+      .filter(item=>item.section);
+    const markCurrent=current=>{
+      links.forEach(link=>{
+        if(link===current)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    if(sections.length){
+      let frame=0;
+      let endTarget=null;
+      let wasAtEnd=false;
+      const readingLine=130;
+      const rememberEndTarget=hash=>{
+        const target=sections.find(item=>item.link.hash===hash);
+        const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+        // Short final sections may not reach the reading line when selected.
+        endTarget=target&&target.section.getBoundingClientRect().top+window.scrollY-maxScroll>readingLine?target.link:null;
+      };
+      const updateCurrent=()=>{
+        frame=0;
+        let current=null;
+        for(const item of sections){
+          if(item.section.getBoundingClientRect().top>readingLine)break;
+          current=item.link;
+        }
+        const atEnd=window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+        if(atEnd){
+          current=endTarget||sections[sections.length-1].link;
+        }else if(wasAtEnd){
+          endTarget=null;
+        }
+        wasAtEnd=atEnd;
+        markCurrent(current);
+      };
+      const scheduleUpdate=()=>{if(!frame)frame=requestAnimationFrame(updateCurrent)};
+      const syncHash=()=>{rememberEndTarget(location.hash);scheduleUpdate()};
+      window.addEventListener('scroll',scheduleUpdate,{passive:true});
+      window.addEventListener('resize',scheduleUpdate);
+      window.addEventListener('hashchange',syncHash);
+      window.addEventListener('load',syncHash);
+      sectionMenu.addEventListener('click',e=>{
+        const link=e.target.closest('a');
+        if(link){rememberEndTarget(link.hash);scheduleUpdate()}
+      });
+      rememberEndTarget(location.hash);
+      updateCurrent();
+    }else if(document.querySelector('.detail-body')){
+      markCurrent(links.find(link=>link.hash==='#projects'));
+    }
   }
   const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-category]')],status=document.querySelector('.filter-status');
   function filter(key){
