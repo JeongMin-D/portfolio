@@ -395,10 +395,13 @@ body:has(.public-showcase) .resume-contact{border-color:#638395}
 }
 .section-menu>summary{display:none}
 .section-links{display:grid;max-height:calc(100dvh - 125px);overflow:auto;border-left:1px solid var(--line);padding-inline:12px 2px}
-.section-links a{padding:6px;color:var(--ink);line-height:1.45}
+.section-links a{padding:6px;color:var(--ink);line-height:1.45;background:transparent;box-shadow:inset 3px 0 transparent;transition:color .18s ease,background-color .18s ease,box-shadow .18s ease}
 .section-links a[aria-current="location"]{color:var(--blue2);font-weight:750;background:var(--soft);box-shadow:inset 3px 0 var(--blue)}
 .section-links a:is(:hover,:focus-visible){color:var(--blue2);text-decoration:underline;text-underline-offset:4px}
 .section-links a:focus-visible{outline-offset:-1px}
+@media(prefers-reduced-motion:reduce){
+ .section-links a{transition:none}
+}
 .editorial main>section[id]{scroll-margin-top:20px}
 .theme-toggle{
  padding:0;min-width:36px;min-height:36px;border:1px solid var(--edge);

@@ -36,50 +36,66 @@ document.addEventListener('DOMContentLoaded',()=>{
     const sections=links.filter(link=>link.getAttribute('href').startsWith('#'))
       .map(link=>({link,section:document.getElementById(link.hash.slice(1))}))
       .filter(item=>item.section);
+    let currentLink=null;
     const markCurrent=current=>{
-      links.forEach(link=>{
-        if(link===current)link.setAttribute('aria-current','location');
-        else link.removeAttribute('aria-current');
-      });
+      if(current===currentLink)return;
+      currentLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current','location');
+      currentLink=current;
     };
     if(sections.length){
       let frame=0;
-      let endTarget=null;
-      let wasAtEnd=false;
-      const readingLine=130;
-      const rememberEndTarget=hash=>{
+      let anchor=null;
+      const rememberAnchor=hash=>{
         const target=sections.find(item=>item.link.hash===hash);
-        const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
-        // Short final sections may not reach the reading line when selected.
-        endTarget=target&&target.section.getBoundingClientRect().top+window.scrollY-maxScroll>readingLine?target.link:null;
+        anchor=target?{...target,distance:Infinity}:null;
       };
       const updateCurrent=()=>{
         frame=0;
+        const viewportHeight=window.innerHeight;
+        const maxScroll=document.documentElement.scrollHeight-viewportHeight;
+        const scrollTop=window.scrollY;
+        if(anchor){
+          // Keep a directly selected section active through its anchor scroll.
+          const padding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+          const margin=parseFloat(getComputedStyle(anchor.section).scrollMarginTop)||0;
+          const destination=Math.max(0,Math.min(maxScroll,anchor.section.getBoundingClientRect().top+scrollTop-padding-margin));
+          const distance=Math.abs(scrollTop-destination);
+          if(distance<=2||distance<=anchor.distance){
+            anchor.distance=distance;
+            markCurrent(anchor.link);
+            return;
+          }
+          anchor=null;
+        }
+        // Move the reading line toward the bottom as the final sections approach.
+        const readingLine=Math.max(viewportHeight*.68,viewportHeight-(maxScroll-scrollTop));
         let current=null;
         for(const item of sections){
           if(item.section.getBoundingClientRect().top>readingLine)break;
           current=item.link;
         }
-        const atEnd=window.scrollY>0&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
-        if(atEnd){
-          current=endTarget||sections[sections.length-1].link;
-        }else if(wasAtEnd){
-          endTarget=null;
-        }
-        wasAtEnd=atEnd;
         markCurrent(current);
       };
       const scheduleUpdate=()=>{if(!frame)frame=requestAnimationFrame(updateCurrent)};
-      const syncHash=()=>{rememberEndTarget(location.hash);scheduleUpdate()};
+      const syncHash=()=>{rememberAnchor(location.hash);scheduleUpdate()};
+      const resumeScroll=e=>{
+        if(anchor&&!sectionMenu.contains(e.target)){
+          anchor=null;
+          scheduleUpdate();
+        }
+      };
       window.addEventListener('scroll',scheduleUpdate,{passive:true});
+      window.addEventListener('wheel',resumeScroll,{passive:true});
+      window.addEventListener('touchmove',resumeScroll,{passive:true});
       window.addEventListener('resize',scheduleUpdate);
       window.addEventListener('hashchange',syncHash);
       window.addEventListener('load',syncHash);
       sectionMenu.addEventListener('click',e=>{
         const link=e.target.closest('a');
-        if(link){rememberEndTarget(link.hash);scheduleUpdate()}
+        if(link){rememberAnchor(link.hash);scheduleUpdate()}
       });
-      rememberEndTarget(location.hash);
+      rememberAnchor(location.hash);
       updateCurrent();
     }else if(document.querySelector('.detail-body')){
       markCurrent(links.find(link=>link.hash==='#projects'));
